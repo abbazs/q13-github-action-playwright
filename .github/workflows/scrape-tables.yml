@@ -1,0 +1,29 @@
+name: Scrape Tables with Playwright
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup with 22f2000997@ds.study.iitm.ac.in
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Install Playwright
+        run: |
+          npm install playwright
+          npx playwright install chromium
+      
+      - name: Scrape tables and calculate sum
+        run: |
+          node scrape.js
+      
+      - name: Print result
+        run: echo "Sum of all tables calculated"
